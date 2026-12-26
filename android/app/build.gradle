@@ -1,0 +1,30 @@
+plugins { id 'com.android.application' }
+
+// Derleme çıktısı OneDrive dışında durur: C:\Users\<ad>\tikir-derleme
+layout.buildDirectory = file("${System.getProperty('user.home')}/tikir-derleme/app")
+
+// Uygulamanın ekranları üst klasördeki web dosyalarından gelir, ayrı kopya tutulmaz.
+def web = tasks.register('webDosyalari', Sync) {
+    from(rootProject.file('..')) {
+        include '*.js', '*.css', '*.woff2', 'logo.png', 'icon-192.png', 'index.html', 'gizlilik.html', 'hesap-sil.html', 'logolar/**'
+        exclude 'sw.js', 'yonetim.js'
+    }
+    into(layout.buildDirectory.dir('web/www'))
+}
+
+android {
+    namespace 'com.tikirtikir.app'
+    compileSdk 37
+    defaultConfig {
+        applicationId 'com.tikirtikir.app'
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName '1.0.0'
+    }
+    buildTypes { release { minifyEnabled false } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    sourceSets.main.assets.srcDirs += file("${System.getProperty('user.home')}/tikir-derleme/app/web")
+    androidResources { noCompress 'webp', 'woff2', 'png' }
+}
+tasks.named('preBuild') { dependsOn web }

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tıkır Tıkır</string>
+    <color name="lacivert">#011D37</color>
+    <color name="zemin">#FFFFFF</color>
+    <style name="Tikir" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/lacivert</item>
+        <item name="android:colorAccent">#0A7346</item>
+    </style>
+</resources>

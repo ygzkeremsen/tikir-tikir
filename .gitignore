@@ -1,0 +1,17 @@
+# Derleme çıktıları
+*.apk
+*.aab
+tikir-yayin.zip
+.gradle/
+build/
+local.properties
+
+# Asla yüklenmemesi gerekenler
+*.jks
+*.keystore
+keystore.properties
+.env*
+
+# Kişisel çalışma ayarları
+.claude/
+__pycache__/

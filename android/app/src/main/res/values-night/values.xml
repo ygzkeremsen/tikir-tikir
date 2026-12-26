@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="zemin">#071422</color>
+    <style name="Tikir" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/lacivert</item>
+        <item name="android:colorAccent">#6FE0A8</item>
+    </style>
+</resources>
