@@ -1,0 +1,26 @@
+# Elle çalıştırılır. Apple üyeliği ve dört gizli değer gerekir, ayrıntısı magaza/REHBER.md dosyasında.
+name: iPhone mağazaya yükle
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  yukle:
+    runs-on: macos-15
+    timeout-minutes: 40
+    env: { TAKIM: '${{ secrets.APPLE_TAKIM }}', NO: '${{ secrets.APPLE_ANAHTAR_NO }}', YAYINCI: '${{ secrets.APPLE_YAYINCI_NO }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Derle ve yükle
+        env: { ANAHTAR: '${{ secrets.APPLE_ANAHTAR }}' }
+        run: |
+          set -e
+          [ -n "$TAKIM" ] && [ -n "$NO" ] && [ -n "$YAYINCI" ] && [ -n "$ANAHTAR" ] || { echo "::error::Apple gizli değerleri eksik, magaza/REHBER.md dosyasına bak"; exit 1; }
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | grep -vi beta | sort -V | tail -1)"
+          command -v xcodegen || brew install --quiet xcodegen
+          K="$RUNNER_TEMP/k.p8"; umask 077; printf '%s\n' "$ANAHTAR" > "$K"; trap 'rm -f "$K"' EXIT
+          cd ios && xcodegen generate
+          G=(-allowProvisioningUpdates -authenticationKeyPath "$K" -authenticationKeyID "$NO" -authenticationKeyIssuerID "$YAYINCI")
+          xcodebuild -project TikirTikir.xcodeproj -scheme TikirTikir -configuration Release -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/t.xcarchive" DEVELOPMENT_TEAM="$TAKIM" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" "${G[@]}" -quiet archive
+          cat > "$RUNNER_TEMP/o.plist" <<P
+          <?xml version="1.0" encoding="UTF-8"?><!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd"><plist version="1.0"><dict><key>method</key><string>app-store-connect</string><key>destination</key><string>upload</string><key>teamID</key><string>$TAKIM</string></dict></plist>
+          P
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/t.xcarchive" -exportOptionsPlist "$RUNNER_TEMP/o.plist" -exportPath "$RUNNER_TEMP/cikti" "${G[@]}"

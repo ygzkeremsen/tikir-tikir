@@ -16,7 +16,7 @@ Aboneliklerini tek yerden takip eden ücretsiz uygulama. Tüm özellikler herkes
 - Kurtardığın para sayacı ve hedefler
 - Maaş gününe göre ödeme görünümü ve yıl özeti
 - Google ya da e-posta ile giriş, cihazlar arası eşitleme
-- Uygulama kapalıyken hatırlatma, Android ana ekran widget'ı
+- Uygulama kapalıyken hatırlatma, ana ekran widget'ı (Android ve iPhone uygulaması)
 - İnternetsiz çalışma, Türkçe ve İngilizce, açık ve koyu tema
 
 ## Çalıştırma

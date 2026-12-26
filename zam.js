@@ -15,13 +15,13 @@ const zamUyar = (z, s) => s.status === 'active' && !s.sample && z.ulke === S.set
 const zamYok = (z, s) => S.sent[`zam|${z.id}|${s.id}`], zamOn = (z, s) => S.sent[`zamO|${z.id}|${s.id}`];
 const zamBul = s => ZAM.find(z => zamUyar(z, s) && !zamYok(z, s));
 function zamUyari(s) { // ana ekrandaki uyarı satırı
-  const z = zamBul(s); if (!z) return null; const n = D.today(), ileri = z.gecerli > n, art = z.yeni > z.eski, p = z.plan ? ` ${z.plan}` : '', e = money(z.eski, z.para), y = money(z.yeni, z.para);
+  const z = zamBul(s); if (!z) return null; const n = D.today(), ileri = z.gecerli > n, art = z.yeni > z.eski, p = z.plan ? ` ${planAd(z.plan)}` : '', e = money(z.eski, z.para), y = money(z.yeni, z.para);
   if (ileri) return zamOn(z, s) ? null : { s, w: 1, m: t(`${art ? 'Zam geliyor' : 'Fiyat düşüyor'}:${p} ${fmt(z.gecerli)} günü ${e} yerine ${y} olacak.`, `${art ? 'Price increase coming' : 'Price is dropping'}:${p} goes from ${e} to ${y} on ${fmt(z.gecerli)}.`), b: [['zamTamam', t('Anladım', 'Got it')]] };
   return { s, w: 1, m: t(`${art ? 'Zam geldi' : 'Fiyat düştü'}:${p} ${e} yerine ${y} oldu. Senin fiyatın da değişti mi?`, `${art ? 'Price went up' : 'Price dropped'}:${p} from ${e} to ${y}. Did yours change too?`), b: [['zamKabul', t('Evet, güncelle', 'Yes, update')], ['zamDegil', t('Hayır, aynı', 'No, same')]] };
 }
 function zamListe() { // Radar bölümü
   const L = ZAM.filter(z => z.ulke === S.set.ctry && active().some(s => !s.sample && s.name === z.hizmet)).sort((a, b) => a.gecerli < b.gecerli ? 1 : -1).slice(0, 8); if (!L.length) return '';
-  return `<div class="sec"><h2>${t('Zam haberleri', 'Price news')}</h2>${L.map(z => `<div class="li">${mono(active().find(s => s.name === z.hizmet))}<span class="t"><b>${esc(z.hizmet)}</b><span class="sm mute">${esc(z.plan ? z.plan + ', ' : '')}${full(z.gecerli)}${z.kaynak ? ` <a href="${esc(z.kaynak)}" target="_blank" rel="noopener noreferrer">${t('Kaynak', 'Source')}</a>` : ''}</span></span><span class="p num">${money(z.yeni, z.para)}<span class="sm mute"><s>${money(z.eski, z.para)}</s></span></span></div>`).join('')}</div>`;
+  return `<div class="sec"><h2>${t('Zam haberleri', 'Price news')}</h2>${L.map(z => `<div class="li">${mono(active().find(s => s.name === z.hizmet))}<span class="t"><b>${esc(z.hizmet)}</b><span class="sm mute">${esc(z.plan ? planAd(z.plan) + ', ' : '')}${full(z.gecerli)}${z.kaynak ? ` <a href="${esc(z.kaynak)}" target="_blank" rel="noopener noreferrer">${t('Kaynak', 'Source')}</a>` : ''}</span></span><span class="p num">${money(z.yeni, z.para)}<span class="sm mute"><s>${money(z.eski, z.para)}</s></span></span></div>`).join('')}</div>`;
 }
 /* Katalog dosyası henüz güncellenmediyse yeni kayıt ekleyen de güncel fiyatı görsün. */
 const zamFiyat = (n, p, para) => { const z = ZAM.find(z => z.ulke === S.set.ctry && z.hizmet === n && z.gecerli <= D.today() && z.plan === p[0] && z.para === para && z.donem === (p[2] || 'month') && Math.abs(z.eski - p[1]) < .01); return z ? z.yeni : p[1] };

@@ -40,6 +40,11 @@ final class Ekran: UIViewController, WKNavigationDelegate, WKUIDelegate, WKScrip
         NSLayoutConstraint.activate([web.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor), web.leadingAnchor.constraint(equalTo: view.leadingAnchor), web.trailingAnchor.constraint(equalTo: view.trailingAnchor), web.bottomAnchor.constraint(equalTo: view.bottomAnchor)])
         view.backgroundColor = UIColor(named: "Acilis")
         web.scrollView.backgroundColor = Self.zemin; web.backgroundColor = Self.zemin
+        #if DEBUG
+        if ProcessInfo.processInfo.environment["TIKIR_DENEME"] != nil { // sessiz izin: pencere çıkmadan bildirim kurulumu denenir
+            UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .provisional]) { _, _ in self.izinOku { self.ac("") } }; return
+        }
+        #endif
         izinOku { self.ac("") }
     }
     private static let zemin = UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 7 / 255, green: 20 / 255, blue: 34 / 255, alpha: 1) : .white }
