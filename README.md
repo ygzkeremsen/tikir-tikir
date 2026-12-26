@@ -45,4 +45,6 @@ Kendi sunucunu bağlamak ve yayınlamak için: [GIRIS-KURULUM.md](GIRIS-KURULUM.
 
 ## Haklar
 
+© 2026 sensoftware (Yağız Kerem Şen). Tüm hakları saklıdır.
+
 Marka adları ve logolar kendi sahiplerine aittir, yalnızca abonelikleri tanıtmak için kullanılır.
