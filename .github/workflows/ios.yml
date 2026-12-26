@@ -1,0 +1,28 @@
+# iPhone uygulamasını Mac'te derler, benzetimde açar ve ekran görüntülerini "ios-goruntuler" paketine koyar.
+# Apple hesabı istemez. Mağazaya yükleme ayrı: ios-magaza.yml
+name: iPhone derleme
+on:
+  workflow_dispatch:
+  push: { branches: [main], paths: ['ios/**', '.github/workflows/ios.yml'] }
+permissions: { contents: read }
+concurrency: { group: ios, cancel-in-progress: true }
+jobs:
+  derle:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Hazırlık
+        run: |
+          X=$(ls -d /Applications/Xcode_*.app | grep -vi beta | sort -V | tail -1); echo "$X"; sudo xcode-select -s "$X"; xcodebuild -version
+          command -v xcodegen || brew install --quiet xcodegen
+          cd ios && xcodegen generate
+      - name: Telefon için derle (imzasız)
+        run: cd ios && xcodebuild -project TikirTikir.xcodeproj -scheme TikirTikir -configuration Release -destination 'generic/platform=iOS' -derivedDataPath /tmp/d1 CODE_SIGNING_ALLOWED=NO -quiet build
+      - name: Benzetim için derle
+        run: cd ios && xcodebuild -project TikirTikir.xcodeproj -scheme TikirTikir -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/d2 CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=YES AD_HOC_CODE_SIGNING_ALLOWED=YES -quiet build
+      - name: Ekran görüntüleri
+        run: bash ios/deneme/goruntu.sh /tmp/d2/Build/Products/Debug-iphonesimulator/TikirTikir.app /tmp/goruntu
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: ios-goruntuler, path: /tmp/goruntu, retention-days: 14, if-no-files-found: warn }

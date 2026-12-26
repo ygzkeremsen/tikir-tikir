@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Tıkır Tıkır</string>
+    <string name="app_name" translatable="false">Tıkır Tıkır</string>
     <string name="widget_acik">Yaklaşan ödemeler ve aylık toplam</string>
     <string name="widget_bos">Ödemelerini burada görmek için uygulamayı aç.</string>
     <color name="wzemin">#FFFFFF</color>
     <color name="wyazi">#101216</color>
     <color name="wsoluk">#5A606B</color>
     <color name="lacivert">#011D37</color>
-    <color name="zemin">#FFFFFF</color>
     <style name="Tikir" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/lacivert</item>
         <item name="android:colorAccent">#0A7346</item>

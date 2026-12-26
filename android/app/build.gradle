@@ -12,6 +12,11 @@ def web = tasks.register('webDosyalari', Sync) {
     into(layout.buildDirectory.dir('web/www'))
 }
 
+// İmza bilgisi android/keystore.properties dosyasındadır; depoya girmez. Yoksa paket imzasız çıkar.
+def imza = new Properties()
+def imzaDosyasi = rootProject.file('keystore.properties')
+if (imzaDosyasi.exists()) imzaDosyasi.withInputStream { imza.load(it) }
+
 android {
     namespace 'com.tikirtikir.app'
     compileSdk 37
@@ -22,7 +27,8 @@ android {
         versionCode 1
         versionName '1.0.0'
     }
-    buildTypes { release { minifyEnabled false } }
+    signingConfigs { if (imzaDosyasi.exists()) yayin { storeFile rootProject.file(imza.dosya); storePassword imza.parola; keyAlias imza.ad; keyPassword imza.parola } }
+    buildTypes { release { minifyEnabled false; if (imzaDosyasi.exists()) signingConfig signingConfigs.yayin } }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
     sourceSets.main.assets.srcDirs += file("${System.getProperty('user.home')}/tikir-derleme/app/web")
     androidResources { noCompress 'webp', 'woff2', 'png' }

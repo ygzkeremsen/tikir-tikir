@@ -119,7 +119,8 @@ public class MainActivity extends Activity {
         if (u != null && !u.startsWith(KOK + "index.html") && web.canGoBack()) { web.goBack(); return; }
         web.evaluateJavascript("window.yerliGeri?yerliGeri():false", r -> { if (!"true".equals(r)) moveTaskToBack(true); });
     }
-    @SuppressWarnings("deprecation") @Override public void onBackPressed() { geri(); }
+    /** Yalnızca Android 12 ve öncesi: yenilerde yukarıdaki geri çağırma çalışır. */
+    @android.annotation.SuppressLint("GestureBackNavigation") @SuppressWarnings("deprecation") @Override public void onBackPressed() { geri(); }
 
     private class Istemci extends WebViewClient {
         @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {

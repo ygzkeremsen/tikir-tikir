@@ -2,4 +2,5 @@
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@color/lacivert" />
     <foreground android:drawable="@mipmap/ic_on" />
+    <monochrome><inset android:drawable="@drawable/bildirim" android:inset="30%" /></monochrome>
 </adaptive-icon>

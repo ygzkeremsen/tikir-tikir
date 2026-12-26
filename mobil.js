@@ -1,5 +1,5 @@
 /* Telefon uygulamasıyla köprü. Tarayıcıda YERLI boştur, her şey eskisi gibi çalışır. */
-const YERLI = window.TikirAndroid || null;
+const YERLI = window.TikirAndroid || window.TikirIOS || null;
 const IOS_SAFARI = !YERLI && /iPhone|iPad|iPod/.test(navigator.userAgent) && !navigator.standalone;
 const iosIpucu = () => IOS_SAFARI ? `<p class="note" style="margin-bottom:20px">${t('iPhone’una uygulama gibi eklemek için Safari’de Paylaş düğmesine, sonra Ana Ekrana Ekle’ye dokun.', 'To add this to your iPhone like an app, tap Share in Safari, then Add to Home Screen.')}</p>` : '';
 const yerliDosya = (f, msg) => new Promise(ok => { const r = new FileReader(); r.onload = () => { YERLI.paylas(f.name, f.type || 'application/octet-stream', String(r.result).split(',')[1] || '', msg || ''); ok(true) }; r.readAsDataURL(f) });
