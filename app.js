@@ -168,7 +168,7 @@ function attention() {
   for (const s of S.subs) {
     if (s.status === 'paused') { if (s.resumeOn && s.resumeOn <= n) o.push({ s, w: 0, m: t('Ara verme süresi doldu. Devam edecek misin?', 'Pause is over. Continue?'), b: [['resume', t('Devam et', 'Resume')], ['cancel', t('İptal ettim', 'I cancelled')]] }); continue }
     if (s.status !== 'active') continue;
-    const d = due(s), k = D.diff(n, d);
+    const d = due(s), k = D.diff(n, d), zm = zamUyari(s); if (zm) o.push(zm);
     if (s.trial && !s.keep) { const x = trialAlert(s); if (x) o.push(x) }
     else if (s.slip && D.diff(s.slip, n) <= 30) o.push({ s, w: 1, m: t(`Deneme bitti, ${fmt(s.slip)} günü ${money(s.amount, s.cur)} ödemesi başladı.`, `Trial over, ${money(s.amount, s.cur)} started on ${fmt(s.slip)}.`), b: [['keepT', t('Devam edeceğim', 'Keep it')], ['cancel', t('İptal ettim', 'I cancelled')]] });
     else if (k < 0) o.push({ s, w: 0, red: 1, m: t(`${-k} gün gecikti: ${money(base(s), s.cur)}`, `${-k} days overdue: ${money(base(s), s.cur)}`), b: [['paid', t('Ödendi', 'Paid')]] });
@@ -334,8 +334,8 @@ V.radar = () => {
   const goal = [[t('kahve', 'coffees'), 150], [t('sinema bileti', 'cinema tickets'), 300], [t('kitap', 'books'), 250]];
   return head('Radar') + `<div class="save"><div><p>${t('Seçtiklerini bırakırsan bir yılda', 'Drop the selected ones and in a year you keep')}</p><div class="big num" id="sv">${money0(sv * 12)}</div><p id="sv2">${svText(sv, goal)}</p></div><div class="ms" id="sv3">${pickLogos()}</div></div><div class="two"><section><h2>${t('Bırakırsam ne olur?', 'What if I drop it?')}</h2><p class="mute sm">${t('İşaretle, tasarrufu anında gör. Kayıtların değişmez.', 'Tick to see the savings. Your records do not change.')}</p>${L.map(s => `<label class="pick"><input type="checkbox" data-pick="${s.id}" ${ui.picks.has(s.id) ? 'checked' : ''}>${mono(s)}<span class="t"><b>${esc(s.name)}</b><br><span class="sm mute">${why(s)}</span></span><span class="num">${money0(monthly(s) * 12)}<span class="sm mute"> /${t('yıl', 'yr')}</span></span></label>`).join('')}<div style="margin-top:14px">${btn('cancelList', t('Seçilenler için iptal sayfalarını göster', 'Show cancel pages for selected'))}</div></section>
 <section><h2>${t('Çakışan hizmetler', 'Overlapping services')}</h2>${ov.map(([c, l]) => `<div class="li"><span class="t"><b>${t(`${catName(c)}: ${l.length} aktif kayıt`, `${catName(c)}: ${l.length} active`)}</b><span class="sm mute">${esc(l.map(s => s.name).join(', '))}</span></span><span class="p num">${money0(sum(l, monthly))}<span class="sm mute"> /${t('ay', 'mo')}</span></span></div>`).join('') || `<p class="mute">${t('Aynı işi yapan iki aboneliğin yok.', 'No two subscriptions do the same job.')}</p>`}
-<div class="sec"><h2>${t('Zam gelenler', 'Price increases')}</h2>${hk.map(s => item(s, t(`Son 12 ayda %${Math.round(hike(s) * 100)} arttı`, `Up ${Math.round(hike(s) * 100)}% in 12 months`), `+${money0(monthly(s) * 12 * (1 - 1 / (1 + hike(s))))}`, t('yılda', 'a year'))).join('') || `<p class="mute">${t('Kayıtlı bir zam yok. Zam gelirse kayıttan yeni fiyatı gir.', 'No increases recorded. Enter the new price in a record when one arrives.')}</p>`}</div>
-${yr.length ? `<div class="sec"><h2>${t('Yıllığa geçince ucuzlayanlar', 'Cheaper as yearly')}</h2>${yr.map(([s, d, p]) => item(s, t(`Yıllık plan ${money(p, s.cur)} (${full(PRICED)} fiyatı)`, `Yearly plan ${money(p, s.cur)} (price on ${full(PRICED)})`), '−' + money0(conv(d, s.cur)))).join('')}</div>` : ''}</section></div>`;
+<div class="sec"><h2>${t('Zam gelenler', 'Price increases')}</h2>${hk.map(s => item(s, t(`Son 12 ayda %${Math.round(hike(s) * 100)} arttı`, `Up ${Math.round(hike(s) * 100)}% in 12 months`), `+${money0(monthly(s) * 12 * (1 - 1 / (1 + hike(s))))}`, t('yılda', 'a year'))).join('') || `<p class="mute">${t('Kayıtlı bir zam yok. Zam haberi gelirse ana sayfada görürsün.', 'No increases recorded. Price news will show up on the home page.')}</p>`}</div>
+${zamListe()}${yr.length ? `<div class="sec"><h2>${t('Yıllığa geçince ucuzlayanlar', 'Cheaper as yearly')}</h2>${yr.map(([s, d, p]) => item(s, t(`Yıllık plan ${money(p, s.cur)} (${full(PRICED)} fiyatı)`, `Yearly plan ${money(p, s.cur)} (price on ${full(PRICED)})`), '−' + money0(conv(d, s.cur)))).join('')}</div>` : ''}</section></div>`;
 };
 const pickLogos = () => active().filter(s => ui.picks.has(s.id)).slice(0, 12).map(s => mono(s)).join('');
 const svText = (sv, g = [[t('kahve', 'coffees'), 150], [t('sinema bileti', 'cinema tickets'), 300]]) => sv > 0 ? t(`Ayda ${money(sv)}, beş yılda ${money0(sv * 60)}.`, `${money(sv)} a month, ${money0(sv * 60)} in five years.`) + (S.set.wage ? t(` Yılda ${Math.round(sv * 12 / (S.set.wage / 225))} saatlik emek.`, ` ${Math.round(sv * 12 / (S.set.wage / 225))} hours of work a year.`) : '') : t('Aşağıdan bırakmayı düşündüklerini işaretle.', 'Tick the ones you are considering below.');
@@ -637,6 +637,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) hidAt
 
 /* ───────── eylemler ───────── */
 const A = {
+  ...ZAM_A,
   duyuruKapat: () => { localStorage.setItem('tikir.duyuru', DUY.id); render() },
   ...OA, ...TA, ...HA,
   go: e => { view = e.dataset.v; close(); render(1) }, close, add: () => { ui.cat2 = ''; ui.tr = false; addSheet() }, scan: scanSheet, more: () => sheet(t('Daha fazla', 'More'), NAV().filter(x => x[3]).map(([v, i, l]) => `<button class="li" data-a="go" data-v="${v}">${I[i]}<b class="t">${l}</b>${I.right}</button>`).join('')),

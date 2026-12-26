@@ -59,3 +59,10 @@ Rehber: https://supabase.com/docs/guides/auth/social-login/auth-google
 - Sunucuda yalnızca tarayıcının bildirim adresi ve saatler durur. Bildirim yazısını `sw.js` cihazdaki plandan okur.
 - Kurulum yapılmazsa bildirimler eskisi gibi yalnızca uygulama açıkken gelir.
 - iPhone'da yalnızca Ana Ekrana eklenen uygulamada çalışır (iOS 16.4 ve üstü).
+
+## Zam haberleri ve günlük yedek
+
+- `zam.sql` ve `yedek.sql` dosyaları SQL Editor'de birer kez çalıştırılır.
+- **Zam haberi:** Yönetim panelinden yazılır. Eşleştirme kullanıcının cihazında yapılır, kimde hangi abonelik olduğu sunucuya sorulmaz.
+- **Yedek:** Her gece değişen kayıtların kopyası alınır, eski hâller 14 gün kalır. Geri döndürme komutu `yedek.sql` dosyasının sonunda.
+- Yedekler aynı Supabase projesinde durur. Yanlış silme ve hatalara karşı korur; projenin tamamı kaybolursa kayıtlar ancak üyelerin kendi cihazlarındaki kopyalarından geri gelir.

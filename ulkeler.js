@@ -26,7 +26,7 @@ const TR_ONLY = new Set(('TOD|Exxen|Gain|tabii|S Sport Plus|Tivibu GO|TV+|D-Smar
 const inCountry = n => S.set.ctry === 'TR' || !TR_ONLY.has(n);
 // Seçilen ülkenin planları, hep kullanıcının para biriminde: [plan, tutar, dönem, para birimi, kaynak, asıl para birimi (çevrildiyse)]
 function plansOf(n) {
-  const c = S.set.ctry, own = COUNTRIES[c][2], b = S.set.base, L = ((c === 'TR' ? PRICES : ULKE_FIYAT[c] || {})[n] || []).map(p => [p[0], p[1], p[2] || '', p[3] || own, p[4] || '']), same = L.filter(p => p[3] === b);
+  const c = S.set.ctry, own = COUNTRIES[c][2], b = S.set.base, L = ((c === 'TR' ? PRICES : ULKE_FIYAT[c] || {})[n] || []).map(p => [p[0], zamFiyat(n, p, p[3] || own), p[2] || '', p[3] || own, p[4] || '']), same = L.filter(p => p[3] === b);
   return same.length ? same : L.map(p => [p[0], Math.round(conv(p[1], p[3]) * 100) / 100, p[2], b, p[4], p[3]]);
 }
 function pickCountry(cur, done) { // bayraklı ülke listesi

@@ -12,6 +12,7 @@ Aboneliklerini tek yerden takip eden ücretsiz uygulama. Tüm özellikler herkes
 
 - Hazır logolu abonelik kataloğu ve ülkeye göre plan fiyatları
 - **Deneme Avcısı:** ücretsiz denemeler paralı olmadan haber verir
+- **Zam haberi:** planının fiyatı değişince haber verir, tek dokunuşla günceller
 - Kurtardığın para sayacı ve hedefler
 - Maaş gününe göre ödeme görünümü ve yıl özeti
 - Google ya da e-posta ile giriş, cihazlar arası eşitleme
@@ -37,7 +38,7 @@ Sonra http://localhost:8791/ adresini aç. Windows'ta `Baslat.bat` aynı işi ya
 | `hesap.js`, `esitle.js` | Giriş ve eşitleme (Supabase) |
 | `katalog.js`, `fiyatlar.js`, `ulke-fiyat.js`, `logolar/` | Katalog, fiyatlar ve logolar |
 | `yonetim.html`, `yonetim.js` | Yönetim paneli |
-| `sunucu.sql`, `yonetim.sql`, `bildirim.sql` | Veritabanı tabloları ve yetkiler |
+| `sunucu.sql`, `yonetim.sql`, `bildirim.sql`, `zam.sql`, `yedek.sql` | Veritabanı tabloları ve yetkiler |
 | `bildirim.js`, `sunucu/bildirim-gonder.ts` | Uygulama kapalıyken bildirim |
 | `android/` | Android uygulaması ([notlar](android/OKU.md)) |
 

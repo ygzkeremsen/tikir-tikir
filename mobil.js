@@ -18,6 +18,7 @@ function bildirimPlani() {
     if (s.snooze) ekle(s.snooze, s.id, s.name, `${full(due(s))}: ${money(base(s), s.cur)}`, OD);
     for (const [f, k, m] of [['promoEnd', 3, t('Kampanya fiyatı bitiyor', 'Promo price is ending')], ['commitEnd', 14, t('Taahhüt bitiyor', 'Contract is ending')], ['cbEnd', 3, t('Cashback bitiyor', 'Cashback is ending')]]) if (s[f]) ekle(D.add(s[f], -k), s.id, s.name, `${m}: ${full(s[f])}`);
   }
+  for (const z of ZAM) if (z.gecerli > n) for (const s of active()) if (zamUyar(z, s)) ekle(z.gecerli, s.id, z.yeni > z.eski ? t(`${s.name} zamlandı`, `${s.name} price went up`) : t(`${s.name} ucuzladı`, `${s.name} got cheaper`), t(`${money(z.eski, z.para)} yerine ${money(z.yeni, z.para)}`, `${money(z.eski, z.para)} is now ${money(z.yeni, z.para)}`));
   for (const s of S.subs) if (s.status === 'paused' && s.resumeOn) ekle(s.resumeOn, s.id, s.name, t('Ara verme süresi doldu', 'Pause is over'));
   return L.sort((a, b) => a.at - b.at).slice(0, 100);
 }
