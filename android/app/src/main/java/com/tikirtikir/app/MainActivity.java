@@ -185,13 +185,19 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void izinIste() { runOnUiThread(() -> { if (Build.VERSION.SDK_INT >= 33) requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 2); }); }
         @JavascriptInterface public void izinAyari() { startActivity(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName())); }
         @JavascriptInterface public void planla(String json) { Hatirlatici.kur(getApplicationContext(), json); }
+        @JavascriptInterface public void widget(String json) { OdemeWidget.yaz(getApplicationContext(), json); }
+        @JavascriptInterface public boolean widgetEkle() {
+            android.appwidget.AppWidgetManager m = getSystemService(android.appwidget.AppWidgetManager.class);
+            return m.isRequestPinAppWidgetSupported() && m.requestPinAppWidget(OdemeWidget.ben(MainActivity.this), null, null);
+        }
         @JavascriptInterface public void tema(String t) { runOnUiThread(() -> { String y = t == null ? "" : t; if (!y.equals(tema)) { tema = y; renkler(); } }); }
         @JavascriptInterface public void metin(String m) { startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, m), null)); }
-        @JavascriptInterface public void paylas(String ad, String tur, String b64) {
+        @JavascriptInterface public void paylas(String ad, String tur, String b64, String metin) {
             try {
                 File f = paylasYeri(ad); try (FileOutputStream o = new FileOutputStream(f)) { o.write(Base64.decode(b64, Base64.DEFAULT)); }
                 Uri u = Dosya.adres(f);
                 Intent n = new Intent(Intent.ACTION_SEND).setType(tur.split(";")[0]).putExtra(Intent.EXTRA_STREAM, u).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                if (metin != null && !metin.isEmpty()) n.putExtra(Intent.EXTRA_TEXT, metin);
                 n.setClipData(ClipData.newRawUri("", u)); startActivity(Intent.createChooser(n, null));
             } catch (Exception e) { android.util.Log.w("Tikir", "Dosya paylaşılamadı", e); }
         }

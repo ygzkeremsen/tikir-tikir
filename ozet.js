@@ -248,7 +248,7 @@ async function rcImage(hide) { // 1080×1920 paylaşım görseli
   T(t('En çok', 'Top service'), 120, 1300, 600, 38, '#5a606b', 460); T(L[0]?.name || '', 120, 1362, 800, 60, '#101216', 460);
   T(hide ? t('Ödeme sayısı', 'Payments') : t('Giden para', 'Spent'), 120, 1450, 600, 38, '#5a606b', 460); T(hide ? String(R.P.length) : money0(R.T), 120, 1512, 800, 60, '#101216', 460);
   if (!hide) { T(t('Bu parayla alırdım', 'Could have bought'), 120, 1600, 600, 38, '#5a606b', 460); T(b ? nOf(b.n, b.x) : '…', 120, 1662, 800, 60, '#101216', 460) } else { T(t('En sevdiğim tür', 'Favourite category'), 120, 1600, 600, 38, '#5a606b', 460); T(catName(R.cats[0][0]), 120, 1662, 800, 60, '#101216', 460) }
-  T('Tıkır Tıkır', 80, 1830, 800, 52, '#fff');
+  T('Tıkır Tıkır', 80, 1820, 800, 52, '#fff', 420); x.textAlign = 'right'; T(ADRES.slice(8), 1000, 1820, 600, 40, '#c9dbe8', 480); x.textAlign = 'left';
   return new Promise(r => c.toBlob(r, 'image/png'));
 }
-async function rcShare() { try { await out(`tikir-ozet-${rcR.label.toLocaleLowerCase('en')}.png`, await rcImage($('#rcH').checked), 'image/png') } catch (e) { console.error(e); toast(t('Görsel hazırlanamadı.', 'Could not create the image.')) } }
+async function rcShare() { try { await out(`tikir-ozet-${rcR.label.toLocaleLowerCase('en')}.png`, await rcImage($('#rcH').checked), 'image/png', t(`Abonelik özetim hazır. Seninkini gör, ücretsiz: ${ADRES}`, `My subscription recap is ready. See yours for free: ${ADRES}`)) } catch (e) { console.error(e); toast(t('Görsel hazırlanamadı.', 'Could not create the image.')) } }

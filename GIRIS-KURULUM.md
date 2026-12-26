@@ -49,3 +49,13 @@ Rehber: https://supabase.com/docs/guides/auth/social-login/auth-google
 - Adres: canlı sitede `/yonetim`. Uygulamadaki oturumla açılır, ayrı şifresi yoktur.
 - Yetkiler `yonetim.sql` ile sunucuda kuruldu. Yönetici eklemek için dosyanın sonundaki satırı Supabase SQL Editor'de çalıştır.
 - Panelde abonelik, maaş ve notlar gösterilmez. Android paketine girmez.
+
+## Uygulama kapalıyken tarayıcı bildirimi
+
+1. Supabase'de Edge Functions bölümünde `bildirim-gonder` adıyla işlev aç, içine `sunucu/bildirim-gonder.ts` dosyasını yapıştır, "Verify JWT" seçeneğini kapat.
+2. SQL Editor'de `bildirim.sql` dosyasını bir kez çalıştır. Kendi projende son satırdaki adresi değiştir.
+3. İmza anahtarını işlev ilk çalışmada kendisi üretir. `bildirim_anahtar` tablosunu kimseyle paylaşma.
+
+- Sunucuda yalnızca tarayıcının bildirim adresi ve saatler durur. Bildirim yazısını `sw.js` cihazdaki plandan okur.
+- Kurulum yapılmazsa bildirimler eskisi gibi yalnızca uygulama açıkken gelir.
+- iPhone'da yalnızca Ana Ekrana eklenen uygulamada çalışır (iOS 16.4 ve üstü).

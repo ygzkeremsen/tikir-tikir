@@ -15,6 +15,7 @@ Aboneliklerini tek yerden takip eden ücretsiz uygulama. Tüm özellikler herkes
 - Kurtardığın para sayacı ve hedefler
 - Maaş gününe göre ödeme görünümü ve yıl özeti
 - Google ya da e-posta ile giriş, cihazlar arası eşitleme
+- Uygulama kapalıyken hatırlatma, Android ana ekran widget'ı
 - İnternetsiz çalışma, Türkçe ve İngilizce, açık ve koyu tema
 
 ## Çalıştırma
@@ -36,7 +37,8 @@ Sonra http://localhost:8791/ adresini aç. Windows'ta `Baslat.bat` aynı işi ya
 | `hesap.js`, `esitle.js` | Giriş ve eşitleme (Supabase) |
 | `katalog.js`, `fiyatlar.js`, `ulke-fiyat.js`, `logolar/` | Katalog, fiyatlar ve logolar |
 | `yonetim.html`, `yonetim.js` | Yönetim paneli |
-| `sunucu.sql`, `yonetim.sql` | Veritabanı tabloları ve yetkiler |
+| `sunucu.sql`, `yonetim.sql`, `bildirim.sql` | Veritabanı tabloları ve yetkiler |
+| `bildirim.js`, `sunucu/bildirim-gonder.ts` | Uygulama kapalıyken bildirim |
 | `android/` | Android uygulaması ([notlar](android/OKU.md)) |
 
 Kendi sunucunu bağlamak ve yayınlamak için: [GIRIS-KURULUM.md](GIRIS-KURULUM.md)

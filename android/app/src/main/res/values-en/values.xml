@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_acik">Upcoming payments and your monthly total</string>
+    <string name="widget_bos">Open the app to see your payments here.</string>
+</resources>

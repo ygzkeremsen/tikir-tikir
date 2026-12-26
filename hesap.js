@@ -60,7 +60,7 @@ async function comeBack() { // Google ya da e-posta bağlantısından dönüş
   try { const j = await api('/auth/v1/token?grant_type=pkce', { auth_code: code, code_verifier: p.v }); if (p.flow === 'reset') { AU.rec = j; authScreen('newpw') } else await gotSession(j, p.prof) } catch (e) { authScreen('in'); AU.say(errText(e)) } return true;
 }
 async function signOut() {
-  const a = ME(); await chain; if (bulutMu() && !locked) await Promise.race([esitle(), new Promise(r => setTimeout(r, 4000))]); if (a?.kind === 'cloud') await token().then(k => api('/auth/v1/logout?scope=local', null, k)).catch(() => { }); if (a) { await keyDel(a.id); delete a.sess } HS.cur = null; saveHS(); location.reload();
+  const a = ME(); await chain; await Promise.race([pushKapat(), new Promise(r => setTimeout(r, 3000))]); if (bulutMu() && !locked) await Promise.race([esitle(), new Promise(r => setTimeout(r, 4000))]); if (a?.kind === 'cloud') await token().then(k => api('/auth/v1/logout?scope=local', null, k)).catch(() => { }); if (a) { await keyDel(a.id); delete a.sess } HS.cur = null; saveHS(); location.reload();
 }
 
 /* ───────── ekran ───────── */
@@ -170,5 +170,5 @@ const HA = {
     } catch (x) { er(errText(x)) } finally { if ($('.btn.pri', f)) $('.btn.pri', f).disabled = false }
   } },
   acctDel: () => sheet(t('Hesabın silinsin mi?', 'Delete your account?'), `<p>${t('Hesabın ve tüm kayıtların sunucudan ve bu cihazdan kalıcı olarak silinir. Bu işlem geri alınamaz.', 'Your account and all records are permanently deleted from the server and this device. This cannot be undone.')}</p><p id="err" role="alert"></p><div class="foot">${btn('acctDelYes', t('Kalıcı olarak sil', 'Delete permanently'), '', 'warn grow')}${btn('close', t('Vazgeç', 'Keep it'), '', 'grow')}</div>`),
-  acctDelYes: async () => { const a = ME(); if (a.kind === 'cloud') try { await api('/rest/v1/rpc/hesabimi_sil', {}, await token()) } catch (e) { return $('#err').textContent = errText(e) } await chain; clearTimeout(ESY.t); if (YERLI) YERLI.planla('[]'); for (const x of [keyOf(a.id), keyOf(a.id) + '.yedek', kirliK(a.id)]) localStorage.removeItem(x); await keyDel(a.id); delete HS.list[a.id]; HS.cur = null; saveHS(); location.reload() }
+  acctDelYes: async () => { const a = ME(); if (a.kind === 'cloud') try { await api('/rest/v1/rpc/hesabimi_sil', {}, await token()) } catch (e) { return $('#err').textContent = errText(e) } await chain; clearTimeout(ESY.t); await pushKapat(); for (const x of [keyOf(a.id), keyOf(a.id) + '.yedek', kirliK(a.id)]) localStorage.removeItem(x); await keyDel(a.id); delete HS.list[a.id]; HS.cur = null; saveHS(); location.reload() }
 };
