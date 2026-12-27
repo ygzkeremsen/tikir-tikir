@@ -11,7 +11,7 @@ async function zamAl() {
   } catch { }
 }
 /* Aynı hizmet, dönem ve para birimi; tutar eski fiyatla aynı ya da plan adı tutuyor ve hâlâ yeni fiyatın gerisinde. */
-const zamUyar = (z, s) => s.status === 'active' && !s.sample && z.ulke === S.set.ctry && s.name === z.hizmet && s.n === 1 && s.u === z.donem && s.cur === z.para && Math.abs(s.amount - z.yeni) > .01 && !(s.promoEnd && s.promoEnd >= D.today()) && (Math.abs(s.amount - z.eski) < .01 || !!z.plan && s.plan === z.plan && Math.min(z.eski, z.yeni) <= s.amount && s.amount <= Math.max(z.eski, z.yeni));
+const zamUyar = (z, s) => s.status === 'active' && !s.sample && z.ulke === S.set.ctry && s.name === z.hizmet && s.n === 1 && s.u === z.donem && s.cur === z.para && Math.abs(birim(s) - z.yeni) > .01 && !(s.promoEnd && s.promoEnd >= D.today()) && (Math.abs(birim(s) - z.eski) < .01 || !!z.plan && s.plan === z.plan && Math.min(z.eski, z.yeni) <= birim(s) && birim(s) <= Math.max(z.eski, z.yeni));
 const zamYok = (z, s) => S.sent[`zam|${z.id}|${s.id}`], zamOn = (z, s) => S.sent[`zamO|${z.id}|${s.id}`];
 const zamBul = s => ZAM.find(z => zamUyar(z, s) && !zamYok(z, s));
 function zamUyari(s) { // ana ekrandaki uyarı satırı
@@ -26,7 +26,7 @@ function zamListe() { // Radar bölümü
 /* Katalog dosyası henüz güncellenmediyse yeni kayıt ekleyen de güncel fiyatı görsün. */
 const zamFiyat = (n, p, para) => { const z = ZAM.find(z => z.ulke === S.set.ctry && z.hizmet === n && z.gecerli <= D.today() && z.plan === p[0] && z.para === para && z.donem === (p[2] || 'month') && Math.abs(z.eski - p[1]) < .01); return z ? z.yeni : p[1] };
 const ZAM_A = {
-  zamKabul: (e, s) => { const z = zamBul(s); if (z) change(() => raise(s, z.yeni, z.gecerli < s.since ? D.today() : z.gecerli), t(`${s.name}: ${money(z.eski, z.para)} yerine ${money(z.yeni, z.para)}.`, `${s.name}: ${money(z.eski, z.para)} is now ${money(z.yeni, z.para)}.`)) },
+  zamKabul: (e, s) => { const z = zamBul(s); if (z) change(() => raise(s, kr(z.yeni * s.adet), z.gecerli < s.since ? D.today() : z.gecerli), t(`${s.name}: ${money(z.eski, z.para)} yerine ${money(z.yeni, z.para)}.`, `${s.name}: ${money(z.eski, z.para)} is now ${money(z.yeni, z.para)}.`)) },
   zamDegil: (e, s) => { const z = zamBul(s); if (z) change(() => { S.sent[`zam|${z.id}|${s.id}`] = D.today() }, t('Tamam, fiyatın aynı kaldı.', 'OK, your price stays the same.')) },
   zamTamam: (e, s) => { const z = zamBul(s); if (z) change(() => { S.sent[`zamO|${z.id}|${s.id}`] = D.today() }) }
 };

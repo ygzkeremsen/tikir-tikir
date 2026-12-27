@@ -33,7 +33,7 @@ ${L.length ? `<div class="traps">${L.map(trapCard).join('')}</div>` : ''}<div cl
 }
 const trialBox = () => `<div class="note tb" id="tb" hidden><b class="sm">${t('Bugün başladıysa süresi', 'If it starts today, length')}</b><div class="chips wrap">${[3, 7, 14, 30, 60, 90].map(d => `<button type="button" class="chip" data-a="trDay" data-v="${d}">${t(`${d} gün`, `${d} days`)}</button>`).join('')}</div><p id="tw"></p></div>`;
 function trialFx(f) { // formdaki canlı özet
-  const on = f.trial.checked; $('#tb').hidden = !on; if (!on) return; const e = f.next.value, n = D.today(), a = parseNum(f.amount.value);
+  const on = f.trial.checked; $('#tb').hidden = !on; if (!on) return; const e = f.next.value, n = D.today(), a = kr(parseNum(f.amount.value) * (parseInt(f.adet.value) || 1));
   $$('[data-a=trDay]', f).forEach(b => b.setAttribute('aria-pressed', D.add(n, +b.dataset.v) === e)); if (!isDay(e)) return $('#tw').textContent = t('Denemenin bittiği günü “Sonraki ödeme” alanına yaz.', 'Set the day the trial ends as the next payment.');
   const g = D.add(e, -2), m = a > 0 ? money(a, f.cur.value) : t('ücret', 'the fee');
   $('#tw').innerHTML = g < n ? t(`Deneme <b>${full(e)}</b> günü bitiyor, güvenli iptal günü geçmiş. Vazgeçeceksen hemen iptal et.`, `The trial ends on <b>${full(e)}</b> and the safe day has passed. Cancel now if you do not want it.`) : t(`Son güvenli iptal günü <b>${longDay(g)}</b>. ${fmt(e, { day: 'numeric', month: 'long' })} günü ${m} çekilir.`, `Last safe day to cancel is <b>${longDay(g)}</b>. On ${fmt(e, { day: 'numeric', month: 'long' })}, ${m} is charged.`);
